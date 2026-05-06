@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rogério Cars Orlando</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8650A;
+    --orange-light: #F07030;
+    --bg: #2a2a2a;
+    --bg2: #222222;
+    --bg3: #1e1e1e;
+    --text: #f0f0f0;
+    --muted: #999;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-left {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .topbar-left span { display: flex; align-items: center; gap: 6px; }
+  .topbar-left svg { width: 13px; height: 13px; stroke: var(--orange); fill: none; }
+  .topbar-right {
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--bg2);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--orange);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text {
+    line-height: 1.1;
+  }
+  .logo-text strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+  .logo-text span {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .nav-phone {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .nav-phone-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .nav-phone-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.03em;
+  }
+  .nav-phone-num span { color: var(--orange); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 86vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--bg3);
+  }
+
+  /* Simulated car background */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(30,30,30,0.97) 40%, rgba(30,30,30,0.55) 70%, rgba(30,30,30,0.2) 100%),
+      linear-gradient(180deg, transparent 60%, rgba(30,30,30,0.9) 100%);
+    z-index: 1;
+  }
+
+  /* Subtle geometric car silhouette using CSS */
+  .hero-car-art {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .car-silhouette {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-52%);
+    width: 720px;
+    height: 340px;
+    opacity: 0.12;
+  }
+  .car-silhouette svg { width: 100%; height: 100%; }
+
+  .hero-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--orange);
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 60px;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,101,10,0.15);
+    border: 1px solid rgba(232,101,10,0.35);
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+  }
+  .hero-badge::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 6.5vw, 88px);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  h1 em {
+    color: var(--orange);
+    font-style: normal;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(240,240,240,0.6);
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  /* Trust badges row */
+  .trust-row {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(240,240,240,0.55);
+  }
+  .trust-item svg { width: 15px; height: 15px; stroke: var(--orange); fill: none; flex-shrink: 0; }
+
+  /* CTA FORM inline */
+  .hero-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 3px solid var(--orange);
+    padding: 28px 28px 24px;
+    max-width: 480px;
+  }
+  .hero-form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .hero-form-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .hero-form-sub span { color: var(--orange); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .form-full { grid-column: 1 / -1; }
+
+  input, select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text);
+    padding: 11px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input::placeholder { color: rgba(255,255,255,0.3); }
+  select { color: rgba(255,255,255,0.4); }
+  input:focus, select:focus { border-color: var(--orange); }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-submit:hover { background: var(--orange-light); }
+  .btn-submit svg { width: 18px; height: 18px; fill: white; }
+
+  .form-disclaimer {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--orange);
+    padding: 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ── SECOND FOLD ── */
+  .second-fold {
+    background: var(--bg);
+    padding: 80px 60px;
+  }
+
+  .sf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sf-title-group {}
+  .sf-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .sf-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .sf-filter {
+    display: flex;
+    gap: 8px;
+  }
+  .filter-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+  }
+
+  /* Car cards */
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .car-card {
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .car-card-img {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Car icon placeholder */
+  .car-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .car-placeholder svg {
+    width: 140px;
+    height: auto;
+    opacity: 0.15;
+  }
+
+  .car-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .car-body {
+    padding: 20px 20px 16px;
+  }
+  .car-year {
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .car-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .car-specs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .car-spec {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .car-spec svg { width: 12px; height: 12px; stroke: var(--muted); fill: none; }
+
+  .car-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .car-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .car-price sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    vertical-align: baseline;
+    margin-right: 3px;
+  }
+
+  .car-cta {
+    background: transparent;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .car-cta:hover { background: var(--orange); color: white; }
+
+  /* Bottom CTA strip */
+  .bottom-cta-strip {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+  .bcs-text {}
+  .bcs-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .bcs-title span { color: var(--orange); }
+  .bcs-sub {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .bcs-actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .bcs-btn-main {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .bcs-btn-sec {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text);
+    padding: 14px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* DEMO LABEL */
+  .demo-watermark {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.4);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    z-index: 999;
+    pointer-events: none;
+  }
+</style>
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 768px) {
+  .topbar, nav {
+    flex-direction: column;
+    padding: 10px 20px;
+  }
+
+  .topbar-left, .topbar-right {
+    text-align: center;
+    gap: 10px;
+  }
+
+  .nav-phone {
+    align-items: center;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hero-content {
+    padding: 0 20px;
+  }
+
+  .hero-form {
+    margin: 20px auto;
+    width: 100%;
+  }
+
+  .stats-bar {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px 20px;
+  }
+
+  .second-fold {
+    padding: 40px 20px;
+  }
+
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-cta-strip {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 36px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+  }
+
+  .btn-submit {
+    font-size: 16px;
+  }
+
+  .stat-num {
+    font-size: 28px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+}
+
+</head>
+<body>
+
+<div class="demo-watermark">Sample · Not Clickable</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Orlando, FL
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Mon–Sat 9am–7pm
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      Falamos Português
+    </span>
+  </div>
+  <div class="topbar-right">⭐ 4.9 · 200+ Google Reviews</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-mark">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3m-3 10h6a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm6-11l-3 3-3-3"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+    </div>
+    <div class="logo-text">
+      <strong>Rogério Carros</strong>
+      <span>Orlando, Florida</span>
+    </div>
+  </div>
+  <div class="nav-phone">
+    <div class="nav-phone-label">Call or text now</div>
+    <div class="nav-phone-num"><span>(407)</span> 555-0192</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-car-art">
+    <div class="car-silhouette">
+      <svg viewBox="0 0 800 350" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 760 220 L 720 220 L 700 200 L 680 160 L 580 120 L 440 100 L 300 110 L 200 140 L 140 175 L 80 200 L 40 220 L 20 240 L 30 260 L 80 265 L 100 255 C 100 255 105 280 130 280 C 155 280 160 255 160 255 L 600 255 C 600 255 605 280 630 280 C 655 280 660 255 660 255 L 720 255 L 760 250 Z"/>
+        <path d="M 280 125 L 260 175 L 500 175 L 490 125 Z" opacity="0.5"/>
+        <circle cx="130" cy="268" r="30" fill="none" stroke="white" stroke-width="8"/>
+        <circle cx="630" cy="268" r="30" fill="none" stroke="white" stroke-width="8"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-stripe"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Orlando's Brazilian Auto Specialist</div>
+    <h1>Find Your<br><em>Perfect Car</em><br>In Orlando</h1>
+    <p class="hero-sub">
+      Rogério helps <strong>families and professionals</strong> in Central Florida find quality used vehicles — with honest pricing, zero pressure, and full support in Portuguese.
+    </p>
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        No-hassle financing
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        All credit welcome
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Atendimento em Português
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="hero-form">
+      <div class="hero-form-title">Get a Free Quote Today</div>
+      <div class="hero-form-sub">Takes <span>60 seconds</span> — we'll call you back within the hour.</div>
+      <div class="form-row">
+        <input type="text" placeholder="First Name">
+        <input type="text" placeholder="Last Name">
+      </div>
+      <div class="form-row">
+        <input type="tel" placeholder="Phone Number">
+        <input type="email" placeholder="Email Address">
+      </div>
+      <div class="form-row">
+        <select>
+          <option value="" disabled selected>Budget Range</option>
+          <option>Under $10,000</option>
+          <option>$10,000 – $20,000</option>
+          <option>$20,000 – $35,000</option>
+          <option>$35,000+</option>
+        </select>
+        <select>
+          <option value="" disabled selected>Vehicle Type</option>
+          <option>Sedan</option>
+          <option>SUV / Crossover</option>
+          <option>Truck</option>
+          <option>Van / Minivan</option>
+        </select>
+      </div>
+      <button class="btn-submit">
+        <svg viewBox="0 0 24 24"><path d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Find My Car Now
+      </button>
+      <div class="form-disclaimer">No spam. No obligation. 100% free.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Vehicles Sold</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">5-Star Reviews</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10 yrs</div>
+    <div class="stat-label">In Orlando Market</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Bilingual Service</div>
+  </div>
+</div>
+
+<!-- SECOND FOLD — INVENTORY -->
+<section class="second-fold">
+  <div class="sf-header">
+    <div class="sf-title-group">
+      <div class="sf-eyebrow">Current Inventory</div>
+      <div class="sf-title">Featured Vehicles</div>
+    </div>
+    <div class="sf-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">SUVs</button>
+      <button class="filter-btn">Sedans</button>
+      <button class="filter-btn">Trucks</button>
+    </div>
+  </div>
+
+  <div class="cars-grid">
+    <!-- Card 1 -->
+    <div class="car-card">
+      <div class="car-card-img">
+        <div class="car-placeholder">
+          <svg viewBox="0 0 200 100" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M185 60L175 60L170 50L155 35L110 28L65 30L40 42L20 55L10 62L8 70L20 72L25 68C25 68 27 78 37 78C47 78 49 68 49 68L145 68C145 68 147 78 157 78C167 78 169 68 169 68L185 70Z"/>
+            <circle cx="37" cy="74" r="10" fill="none" stroke="white" stroke-width="5"/>
+            <circle cx="157" cy="74" r="10" fill="none" stroke="white" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="car-tag">Best Deal</div>
+      </div>
+      <div class="car-body">
+        <div class="car-year">2021</div>
+        <div class="car-name">Toyota Camry SE</div>
+        <div class="car-specs">
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            34k miles
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Automatic
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Clean title
+          </div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price"><sub>$</sub>19,900</div>
+          <button class="car-cta">Get Info</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="car-card">
+      <div class="car-card-img">
+        <div class="car-placeholder">
+          <svg viewBox="0 0 220 110" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M205 68L192 68L185 55L165 38L118 26L70 28L42 44L22 60L10 68L8 78L22 82L28 76C28 76 30 88 42 88C54 88 56 76 56 76L158 76C158 76 160 88 172 88C184 88 186 76 186 76L205 80Z"/>
+            <path d="M75 35 L68 60 L148 60 L142 35Z" opacity="0.4"/>
+            <circle cx="42" cy="83" r="11" fill="none" stroke="white" stroke-width="5"/>
+            <circle cx="172" cy="83" r="11" fill="none" stroke="white" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="car-tag">Popular</div>
+      </div>
+      <div class="car-body">
+        <div class="car-year">2022</div>
+        <div class="car-name">Honda CR-V EX</div>
+        <div class="car-specs">
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            28k miles
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            AWD
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Clean title
+          </div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price"><sub>$</sub>27,500</div>
+          <button class="car-cta">Get Info</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="car-card">
+      <div class="car-card-img">
+        <div class="car-placeholder">
+          <svg viewBox="0 0 240 120" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M225 75L210 75L200 60L178 40L130 25L80 27L50 46L28 65L12 75L10 88L28 92L35 85C35 85 37 98 52 98C67 98 69 85 69 85L168 85C168 85 170 98 185 98C200 98 202 85 202 85L225 90Z"/>
+            <circle cx="52" cy="91" r="13" fill="none" stroke="white" stroke-width="5"/>
+            <circle cx="185" cy="91" r="13" fill="none" stroke="white" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="car-tag" style="background:#555;">New Arrival</div>
+      </div>
+      <div class="car-body">
+        <div class="car-year">2020</div>
+        <div class="car-name">Ford F-150 XLT</div>
+        <div class="car-specs">
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            52k miles
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            4x4
+          </div>
+          <div class="car-spec">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Clean title
+          </div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price"><sub>$</sub>32,900</div>
+          <button class="car-cta">Get Info</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA STRIP -->
+<div class="bottom-cta-strip">
+  <div class="bcs-text">
+    <div class="bcs-title">Not seeing what you need? <span>We'll find it.</span></div>
+    <div class="bcs-sub">Tell us your preferences and Rogério will source the right vehicle for you.</div>
+  </div>
+  <div class="bcs-actions">
+    <button class="bcs-btn-sec">📞 (407) 555-0192</button>
+    <button class="bcs-btn-main">Request My Vehicle →</button>
+  </div>
+</div>
+
+</body>
+</html>
