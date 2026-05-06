@@ -590,80 +590,300 @@
     z-index: 999;
     pointer-events: none;
   }
+
+  /* ── RESPONSIVIDADE ── */
+  @media (max-width: 1024px) {
+    .topbar,
+    nav,
+    .hero-content,
+    .second-fold,
+    .bottom-cta-strip {
+      padding: 20px 30px;
+    }
+    .stats-bar {
+      padding: 20px 30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .topbar {
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 20px;
+    }
+    .topbar-left {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topbar-left span {
+      font-size: 12px;
+    }
+    .topbar-right {
+      font-size: 12px;
+    }
+
+    nav {
+      flex-direction: column;
+      gap: 15px;
+      padding: 15px 20px;
+    }
+    .logo-text strong {
+      font-size: 18px;
+    }
+    .logo-text span {
+      font-size: 10px;
+    }
+    .nav-phone-num {
+      font-size: 22px;
+    }
+
+    .hero {
+      min-height: auto;
+      padding: 40px 20px;
+    }
+    .hero-bg {
+      display: none;
+    }
+    .hero-car-art {
+      display: none;
+    }
+    .hero-stripe {
+      display: none;
+    }
+    .hero-content {
+      padding: 0;
+      max-width: 100%;
+    }
+    h1 {
+      font-size: clamp(32px, 8vw, 52px);
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .hero-form {
+      max-width: 100%;
+      padding: 20px;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      padding: 20px;
+    }
+    .stat-item {
+      padding: 15px 10px;
+    }
+    .stat-num {
+      font-size: 28px;
+    }
+    .stat-label {
+      font-size: 10px;
+    }
+
+    .second-fold {
+      padding: 30px 20px;
+    }
+    .sf-header {
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .sf-title {
+      font-size: 32px;
+    }
+    .sf-filter {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-size: 11px;
+      padding: 6px 12px;
+    }
+
+    .cars-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .bottom-cta-strip {
+      flex-direction: column;
+      gap: 20px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .bcs-title {
+      font-size: 22px;
+    }
+    .bcs-sub {
+      font-size: 13px;
+    }
+    .bcs-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .bcs-btn-main,
+    .bcs-btn-sec {
+      width: 100%;
+      font-size: 14px;
+      padding: 12px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .topbar {
+      padding: 12px 15px;
+    }
+    .topbar-left span {
+      display: none;
+    }
+    .topbar-left span:first-child {
+      display: flex;
+    }
+    .topbar-right {
+      font-size: 11px;
+    }
+
+    nav {
+      padding: 12px 15px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+    .logo-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    .logo-text strong {
+      font-size: 16px;
+    }
+    .logo-text span {
+      font-size: 9px;
+    }
+    .nav-phone-label {
+      font-size: 10px;
+    }
+    .nav-phone-num {
+      font-size: 18px;
+    }
+
+    .hero {
+      padding: 30px 15px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .hero-badge {
+      font-size: 11px;
+      padding: 5px 12px;
+      margin-bottom: 20px;
+    }
+    .hero-form {
+      padding: 18px 15px 14px;
+    }
+    .hero-form-title {
+      font-size: 14px;
+    }
+    .hero-form-sub {
+      font-size: 11px;
+    }
+    input,
+    select {
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+    .btn-submit {
+      font-size: 14px;
+      padding: 12px;
+      gap: 8px;
+    }
+    .btn-submit svg {
+      width: 16px;
+      height: 16px;
+    }
+    .form-disclaimer {
+      font-size: 10px;
+    }
+
+    .stats-bar {
+      grid-template-columns: 1fr;
+      padding: 15px 15px;
+    }
+    .stat-item {
+      padding: 12px 8px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+    .stat-num {
+      font-size: 24px;
+    }
+    .stat-label {
+      font-size: 9px;
+    }
+
+    .second-fold {
+      padding: 20px 15px;
+    }
+    .sf-eyebrow {
+      font-size: 10px;
+    }
+    .sf-title {
+      font-size: 24px;
+    }
+    .car-year {
+      font-size: 10px;
+    }
+    .car-name {
+      font-size: 18px;
+    }
+    .car-specs {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .car-spec {
+      font-size: 11px;
+    }
+    .car-price {
+      font-size: 22px;
+    }
+    .car-cta {
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    .bottom-cta-strip {
+      padding: 20px 15px;
+    }
+    .bcs-title {
+      font-size: 18px;
+    }
+    .bcs-sub {
+      font-size: 12px;
+    }
+  }
 </style>
-
-/* Responsividade para dispositivos móveis */
-@media (max-width: 768px) {
-  .topbar, nav {
-    flex-direction: column;
-    padding: 10px 20px;
-  }
-
-  .topbar-left, .topbar-right {
-    text-align: center;
-    gap: 10px;
-  }
-
-  .nav-phone {
-    align-items: center;
-  }
-
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 20px;
-  }
-
-  .hero-content {
-    padding: 0 20px;
-  }
-
-  .hero-form {
-    margin: 20px auto;
-    width: 100%;
-  }
-
-  .stats-bar {
-    grid-template-columns: 1fr 1fr;
-    padding: 10px 20px;
-  }
-
-  .second-fold {
-    padding: 40px 20px;
-  }
-
-  .cars-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .bottom-cta-strip {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: 36px;
-  }
-
-  .hero-sub {
-    font-size: 14px;
-  }
-
-  .btn-submit {
-    font-size: 16px;
-  }
-
-  .stat-num {
-    font-size: 28px;
-  }
-
-  .stat-label {
-    font-size: 10px;
-  }
-}
 
 </head>
 <body>
@@ -696,7 +916,7 @@
       <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3m-3 10h6a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm6-11l-3 3-3-3"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
     </div>
     <div class="logo-text">
-      <strong>Rogério Carros</strong>
+      <strong>Rogério Cars</strong>
       <span>Orlando, Florida</span>
     </div>
   </div>
